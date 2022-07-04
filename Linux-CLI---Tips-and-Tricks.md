@@ -5,7 +5,7 @@
 - Use Case 2: Update config files for multiple hosts with one file 
 
 ## Syntax w/ Example 
-``bash 
+``` 
 Syntax: sed 's/oldStr/NewStr/g' ./<fileToChange> > ./<outputFile>
 Example: sed 's/rgstr/registry/g' ./registry-install.yaml > ./reg-ins-v01.yaml
 ```
