@@ -1,1 +1,2 @@
-Welcome to the K8S wiki!
+Procedures for installing / configuring systems that are easier to consume: 
+Talos: 
