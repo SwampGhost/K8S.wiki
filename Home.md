@@ -1,2 +1,2 @@
 Procedures for installing / configuring systems that are easier to consume: 
-Talos: 
+Talos: https://github.com/SwampGhost/K8S/wiki/Talos-Basic-Configs
