@@ -1,6 +1,7 @@
 ### Source: 
 - Config Information: https://www.talos.dev/v1.2/introduction/theila/
 - Github Link: https://github.com/siderolabs/theila
+- Internal information redacted. 
 
 ### Ports, Protocol, Service: 
 - 8080/TCP/http
@@ -9,6 +10,8 @@
 ### Method to Implement: 
 - Implement as POD in k8s cluster 
 - General process to create: 
+  - pull Theila binary from github relaases
+  - Create below docker file and modify as necessary. 
 ```Dockerfile
 syntax=docker/dockerfile:1
 # from alpine
