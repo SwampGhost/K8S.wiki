@@ -41,83 +41,49 @@ EXPOSE 8080
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: theila-deploy
   labels:
     app: theila
     io.kompose.service: theila
-  name: theila-deploy
   namespace: theila
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: theila
-  strategy:
-    rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
-    type: RollingUpdate
   template:
     metadata:
-      creationTimestamp: null
       labels:
         app: theila
     spec:
       containers:
-      - image: docker.io/#####:#####
-        imagePullPolicy: IfNotPresent
-        name: theila
+      - name: theila
+        image: docker.io/project/image:tag
         ports:
-        - containerPort: 32443
-          protocol: TCP
-        resources: {}
-        terminationMessagePath: /dev/termination-log
-        terminationMessagePolicy: File
+          - containerPort: 32443
         volumeMounts:
-        - mountPath: /opt/
-          name: config
+        - name: config
+          mountPath: "/opt/"
           readOnly: true
-      dnsPolicy: ClusterFirst
-      restartPolicy: Always
-      schedulerName: default-scheduler
-      securityContext: {}
-      terminationGracePeriodSeconds: 30
       volumes:
-      - name: config
-        secret:
-          defaultMode: 420
-          secretName: config
-status: {}
+        - name: config
+          secret:
+            secretName: config
 ```
-
 #### Service
 ```yaml
 apiVersion: v1
 kind: Service
 metadata:
-  labels:
-    io.kompose.service: theila
   name: theila
   namespace: theila
 spec:
-  clusterIP: 10.101.188.94
-  clusterIPs:
-  - 10.101.188.94
-  internalTrafficPolicy: Cluster
-  ipFamilies:
-  - IPv4
-  ipFamilyPolicy: SingleStack
-  ports:
-  - name: "8080"
-    port: 8080
-    protocol: TCP
-    targetPort: 8080
   selector:
     app: theila
-    io.kompose.service: theila
-  sessionAffinity: None
-  type: ClusterIP
-status:
-  loadBalancer: {}
+  ports:
+    - protocol: TCP
+      port: 8443
+      targetPort: 32433
 ```
 
 ### Ingress Def
@@ -125,30 +91,29 @@ status:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  annotations:
-    cert-manager.io/clusterissuer: ca-issuer
-    cert-manager.io/commonname: theila.#####.#####.#####
-    cert-manager.io/usages: server auth, client auth
   name: theila
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    cert-manager.io/commonname: theila.###.###.###
+    cert-manager.io/clusterissuer: ca-issuer
+    cert-manager.io/usages: server auth, client auth 
   namespace: theila
 spec:
   ingressClassName: nginx
   rules:
-  - host: theila.#####.#####.#####
+  - host: theila.###.###.###
     http:
       paths:
-      - backend:
+      - path: /
+        pathType: Prefix
+        backend:
           service:
             name: theila
             port:
               number: 8080
-        path: /
-        pathType: Prefix
-status:
-  loadBalancer:
-    ingress:
-    - ip: <VIP-IP>
 ```
 
 ### Secret Creation 
-`kubectl create secret generic config --from-file=${HOME}.talos/config`
+- Create a secret that contains the talos configuration file called "config"
+- Do not use the "talosconfig"
+  - `kubectl create secret generic config --from-file=${HOME}.talos/config`
