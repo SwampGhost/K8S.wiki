@@ -13,7 +13,7 @@
   - pull Theila binary from github relaases
   - Create below docker file and modify as necessary. 
 ```Dockerfile
-syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1
 # from alpine
 FROM alpine:edge
 
