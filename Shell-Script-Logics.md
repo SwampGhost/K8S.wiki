@@ -55,7 +55,4 @@ if [ $? -eq 0 ]
         echo "That file doesn't exist!!" 
     fi
 fi 
-
-fi 
-
 ```
