@@ -34,3 +34,28 @@ if [ $? -eq 0 ]
     echo "Nothing to see here" 
 fi 
 ```
+
+### Check Permissions on a file and take action
+```shell
+#!/bin/bash
+
+FILE='/path/to/file/filename.ext'  # Variable for file path
+ 
+/bin/stat ${FILE} | grep -iq 0644
+if [ $? -eq 0 ]
+  then
+    echo "The file exists and permissions are correct" 
+  else 
+    echo "The file is either missing or permissions are incorrect" 
+    /bin/ls ${FILE}
+    if [ $? -eq 0 ] 
+      then 
+        echo "The file exists, permissions are wrong"
+      else 
+        echo "That file doesn't exist!!" 
+    fi
+fi 
+
+fi 
+
+```
