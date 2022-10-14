@@ -21,3 +21,16 @@ fi
 ```shell
 ./somecommand | grep -q 'string' && echo 'matched'
 ```
+
+### Looking to see if a specific file exists
+```shell
+#!/bin/bash 
+
+/bin/ls /path/to/file/filename.ext
+if [ $? -eq 0 ] 
+  then 
+    echo "The file exists"
+  else 
+    echo "Nothing to see here" 
+fi 
+```
